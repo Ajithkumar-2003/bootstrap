@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Bootstrap Interview Q&A</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 50%, #80deea 100%);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            left: -10%;
+            width: 120%;
+            height: 100px;
+            background: var(--light-bg);
+            transform: rotate(-2deg);
+            z-index: 1;
+        }
+        
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: none;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .question-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .question-card:hover::before {
+            width: 8px;
+            background: var(--primary-color);
+        }
+        
+        .question {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            padding: 1.5rem 1.5rem 0;
+            position: relative;
+        }
+        
+        .question::before {
+            content: "Q";
+            position: absolute;
+            left: -15px;
+            top: 15px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: rgba(67, 97, 238, 0.1);
+            z-index: 0;
+        }
+        
+        .answer {
+            background-color: var(--light-bg);
+            border-radius: 0 0 12px 12px;
+            padding: 1.5rem;
+            margin-top: 0;
+            position: relative;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .answer::before {
+            content: "💡";
+            position: absolute;
+            left: -25px;
+            top: 15px;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+        
+        .category {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 40px 0 25px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.3s ease;
+        }
+        
+        .category:hover::after {
+            left: 100%;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        code {
+            color: #f8f8f2;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #b5179e 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(247, 37, 133, 0.4);
+        }
+        
+        .floating-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(67, 97, 238, 0.3);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-icon:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+        
+        @media (max-width: 768px) {
+            .question {
+                font-size: 1.1rem;
+            }
+            
+            .header {
+                padding: 2rem 0;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header text-center">
+        <div class="container">
+            <h1 class="display-4">Top 30 Bootstrap Interview Questions</h1>
+            <p class="lead">Prepare for your next frontend interview with these essential Bootstrap questions</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h3 class="category">🔹 Basic Bootstrap Questions</h3>
+                
+                <div class="question-card">
+                    <div class="question">1. What is Bootstrap?</div>
+                    <div class="answer">Bootstrap is a free, open-source front-end framework for designing responsive and mobile-first websites. It includes HTML, CSS, and JavaScript-based templates for UI components like buttons, forms, modals, etc.</div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">2. Why use Bootstrap?</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Speeds up development with pre-built components</li>
+                            <li>Ensures responsiveness across devices</li>
+                            <li>Consistent design & cross-browser compatibility</li>
+                            <li>Easy to customize with Sass variables</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">3. What are the key components of Bootstrap?</div>
+                    <div class="answer">
+                        Bootstrap includes:
+                        <ul>
+                            <li>CSS Scaffolding (grid system, typography)</li>
+                            <li>Pre-styled components (buttons, cards, navbars)</li>
+                            <li>JavaScript plugins (modals, tooltips)</li>
+                            <li>Utility classes (spacing, text alignment)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">4. What is the current version of Bootstrap?</div>
+                    <div class="answer">
+                        As of 2023, Bootstrap 5 is the latest stable version (Bootstrap 5.3.0). Key features:
+                        <ul>
+                            <li>Dropped jQuery dependency</li>
+                            <li>Improved customizability with CSS variables</li>
+                            <li>New utilities and components</li>
+                            <li>Enhanced grid system</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">5. How do you include Bootstrap in a project?</div>
+                    <div class="answer">
+                        Three main methods:
+                        <ul>
+                            <li><strong>CDN:</strong> Link CSS/JS from CDN
+                                <pre><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">&lt;/script></code></pre>
+                            </li>
+                            <li><strong>Package Manager:</strong> npm install bootstrap</li>
+                            <li><strong>Download:</strong> Get compiled files from getbootstrap.com</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3 class="category">🔹 Bootstrap Grid System</h3>
+                
+                <div class="question-card">
+                    <div class="question">6. Explain Bootstrap's grid system</div>
+                    <div class="answer">
+                        Bootstrap's grid system uses containers, rows, and columns to layout content:
+                        <ul>
+                            <li>Based on 12-column flexbox grid</li>
+                            <li>Responsive breakpoints (xs, sm, md, lg, xl, xxl)</li>
+                            <li>Columns must be immediate children of rows</li>
+                            <li>Uses classes like <code>.col-md-6</code></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">7. What's the difference between container and container-fluid?</div>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>.container</strong>: Fixed-width container that changes at breakpoints</li>
+                            <li><strong>.container-fluid</strong>: Full-width container spanning 100% of viewport</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">8. How do you create a 3-column layout in Bootstrap?</div>
+                    <div class="answer">
+                        <pre><code>&lt;div class="row">
+    &lt;div class="col-md-4">Column 1&lt;/div>
+    &lt;div class="col-md-4">Column 2&lt;/div>
+    &lt;div class="col-md-4">Column 3&lt;/div>
+&lt;/div></code></pre>
+                        This creates three equal-width columns on medium+ screens that stack on mobile.
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">9. What are Bootstrap breakpoints?</div>
+                    <div class="answer">
+                        Default breakpoints in Bootstrap 5:
+                        <ul>
+                            <li>xs: &lt;576px (default)</li>
+                            <li>sm: ≥576px</li>
+                            <li>md: ≥768px</li>
+                            <li>lg: ≥992px</li>
+                            <li>xl: ≥1200px</li>
+                            <li>xxl: ≥1400px</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">10. How do you offset columns in Bootstrap?</div>
+                    <div class="answer">
+                        Use <code>.offset-*</code> classes:
+                        <pre><code>&lt;div class="row">
+    &lt;div class="col-md-4 offset-md-2">This column is offset by 2&lt;/div>
+&lt;/div></code></pre>
+                        This creates a 4-column div pushed 2 columns to the right.
+                    </div>
+                </div>
+                
+                <h3 class="category">🔹 Bootstrap Components</h3>
+                
+                <div class="question-card">
+                    <div class="question">11. How do you create a responsive navbar in Bootstrap?</div>
+                    <div class="answer">
+                        Use the <code>.navbar</code> component with collapse plugin:
+                        <pre><code>&lt;nav class="navbar navbar-expand-lg navbar-light bg-light">
+    &lt;a class="navbar-brand" href="#">Logo&lt;/a>
+    &lt;button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        &lt;span class="navbar-toggler-icon">&lt;/span>
+    &lt;/button>
+    &lt;div class="collapse navbar-collapse" id="navbarMenu">
+        &lt;ul class="navbar-nav">
+            &lt;li class="nav-item">&lt;a class="nav-link" href="#">Home&lt;/a>&lt;/li>
+        &lt;/ul>
+    &lt;/div>
+&lt;/nav></code></pre>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">12. How do you create a Bootstrap modal?</div>
+                    <div class="answer">
+                        <pre><code>&lt;!-- Button trigger modal -->
+&lt;button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+    Launch Modal
+&lt;/button>
+
+&lt;!-- Modal -->
+&lt;div class="modal fade" id="exampleModal">
+    &lt;div class="modal-dialog">
+        &lt;div class="modal-content">
+            &lt;div class="modal-header">
+                &lt;h5 class="modal-title">Modal Title&lt;/h5>
+                &lt;button class="btn-close" data-bs-dismiss="modal">&lt;/button>
+            &lt;/div>
+            &lt;div class="modal-body">
+                Modal content here
+            &lt;/div>
+            &lt;div class="modal-footer">
+                &lt;button class="btn btn-secondary" data-bs-dismiss="modal">Close&lt;/button>
+            &lt;/div>
+        &lt;/div>
+    &lt;/div>
+&lt;/div></code></pre>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">13. How do you create a Bootstrap card?</div>
+                    <div class="answer">
+                        <pre><code>&lt;div class="card" style="width: 18rem;">
+    &lt;img src="..." class="card-img-top" alt="...">
+    &lt;div class="card-body">
+        &lt;h5 class="card-title">Card Title&lt;/h5>
+        &lt;p class="card-text">Card content here.&lt;/p>
+        &lt;a href="#" class="btn btn-primary">Go somewhere&lt;/a>
+    &lt;/div>
+&lt;/div></code></pre>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">14. How do you create a Bootstrap dropdown?</div>
+                    <div class="answer">
+                        <pre><code>&lt;div class="dropdown">
+    &lt;button class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown">
+        Dropdown
+    &lt;/button>
+    &lt;ul class="dropdown-menu">
+        &lt;li>&lt;a class="dropdown-item" href="#">Action 1&lt;/a>&lt;/li>
+        &lt;li>&lt;a class="dropdown-item" href="#">Action 2&lt;/a>&lt;/li>
+    &lt;/ul>
+&lt;/div></code></pre>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">15. How do you create a Bootstrap carousel?</div>
+                    <div class="answer">
+                        <pre><code>&lt;div id="carouselExample" class="carousel slide">
+    &lt;div class="carousel-inner">
+        &lt;div class="carousel-item active">
+            &lt;img src="slide1.jpg" class="d-block w-100" alt="...">
+        &lt;/div>
+        &lt;div class="carousel-item">
+            &lt;img src="slide2.jpg" class="d-block w-100" alt="...">
+        &lt;/div>
+    &lt;/div>
+    &lt;button class="carousel-control-prev" data-bs-target="#carouselExample" data-bs-slide="prev">
+        &lt;span class="carousel-control-prev-icon">&lt;/span>
+    &lt;/button>
+    &lt;button class="carousel-control-next" data-bs-target="#carouselExample" data-bs-slide="next">
+        &lt;span class="carousel-control-next-icon">&lt;/span>
+    &lt;/button>
+&lt;/div></code></pre>
+                    </div>
+                </div>
+                
+                <h3 class="category">🔹 Bootstrap Utilities & Customization</h3>
+                
+                <div class="question-card">
+                    <div class="question">16. What are Bootstrap utility classes?</div>
+                    <div class="answer">
+                        Helper classes for common CSS needs:
+                        <ul>
+                            <li>Spacing: <code>.m-3</code>, <code>.p-2</code></li>
+                            <li>Text: <code>.text-center</code>, <code>.fw-bold</code></li>
+                            <li>Colors: <code>.bg-primary</code>, <code>.text-danger</code></li>
+                            <li>Flexbox: <code>.d-flex</code>, <code>.justify-content-between</code></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">17. How do you customize Bootstrap?</div>
+                    <div class="answer">
+                        Methods to customize:
+                        <ul>
+                            <li><strong>Sass variables</strong>: Override variables before importing Bootstrap</li>
+                            <li><strong>CSS overrides</strong>: Write custom CSS after Bootstrap</li>
+                            <li><strong>Utility API</strong>: Configure utilities in Sass</li>
+                            <li><strong>Custom builds</strong>: Include only needed components</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">18. What is the difference between btn-primary and btn-outline-primary?</div>
+                    <div class="answer">
+                        <ul>
+                            <li><code>.btn-primary</code>: Solid colored button</li>
+                            <li><code>.btn-outline-primary</code>: Transparent button with colored border and text</li>
+                        </ul>
+                        Example:
+                        <pre><code>&lt;button class="btn btn-primary">Primary&lt;/button>
+&lt;button class="btn btn-outline-primary">Outline&lt;/button></code></pre>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">19. How do you create responsive images in Bootstrap?</div>
+                    <div class="answer">
+                        Use <code>.img-fluid</code> class:
+                        <pre><code>&lt;img src="image.jpg" class="img-fluid" alt="Responsive image"></code></pre>
+                        This makes images scale with parent element while maintaining aspect ratio.
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">20. How do you align text in Bootstrap?</div>
+                    <div class="answer">
+                        Text alignment classes:
+                        <ul>
+                            <li><code>.text-start</code> (left align)</li>
+                            <li><code>.text-center</code></li>
+                            <li><code>.text-end</code> (right align)</li>
+                            <li>Responsive variants: <code>.text-md-center</code></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3 class="category">🔹 Bootstrap JavaScript</h3>
+                
+                <div class="question-card">
+                    <div class="question">21. How do you initialize a Bootstrap tooltip?</div>
+                    <div class="answer">
+                        First add <code>data-bs-toggle="tooltip"</code> to element:
+                        <pre><code>&lt;button data-bs-toggle="tooltip" title="Tooltip text">Hover me&lt;/button></code></pre>
+                        Then initialize with JavaScript:
+                        <pre><code>const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+tooltips.forEach(t => new bootstrap.Tooltip(t))</code></pre>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">22. How do you programmatically show a Bootstrap modal?</div>
+                    <div class="answer">
+                        <pre><code>const myModal = new bootstrap.Modal(document.getElementById('myModal'))
+myModal.show()</code></pre>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">23. What Bootstrap plugins require Popper.js?</div>
+                    <div class="answer">
+                        Plugins that use positioning:
+                        <ul>
+                            <li>Tooltips</li>
+                            <li>Popovers</li>
+                            <li>Dropdowns</li>
+                            <li>Toasts</li>
+                        </ul>
+                        Note: Bootstrap 5 bundles Popper so no separate import needed.
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">24. How do you disable a Bootstrap button?</div>
+                    <div class="answer">
+                        Two methods:
+                        <ul>
+                            <li>HTML attribute: <code>&lt;button disabled>&lt;/button></code></li>
+                            <li>Bootstrap class: <code>&lt;button class="btn btn-primary disabled">&lt;/button></code></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">25. How do you create a Bootstrap toast notification?</div>
+                    <div class="answer">
+                        <pre><code>&lt;div class="toast show" role="alert">
+    &lt;div class="toast-header">
+        &lt;strong class="me-auto">Notification&lt;/strong>
+        &lt;button class="btn-close" data-bs-dismiss="toast">&lt;/button>
+    &lt;/div>
+    &lt;div class="toast-body">
+        Hello, world! This is a toast message.
+    &lt;/div>
+&lt;/div></code></pre>
+                    </div>
+                </div>
+                
+                <h3 class="category">🔹 Advanced Bootstrap</h3>
+                
+                <div class="question-card">
+                    <div class="question">26. How do you create a dark theme in Bootstrap?</div>
+                    <div class="answer">
+                        Methods:
+                        <ul>
+                            <li>Use <code>data-bs-theme="dark"</code> on any element</li>
+                            <li>Add <code>.bg-dark</code> and <code>.text-light</code> classes</li>
+                            <li>Customize with Sass variables:
+                                <pre><code>$body-bg: #212529;
+$body-color: #f8f9fa;</code></pre>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">27. How do you extend Bootstrap's grid system?</div>
+                    <div class="answer">
+                        Through Sass variables:
+                        <pre><code>// Add new breakpoint
+$grid-breakpoints: (
+    xxxl: 1600px
+);
+
+// Add new container max-width
+$container-max-widths: (
+    xxxl: 1540px
+);</code></pre>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">28. What's new in Bootstrap 5 compared to Bootstrap 4?</div>
+                    <div class="answer">
+                        Key differences:
+                        <ul>
+                            <li>No jQuery dependency</li>
+                            <li>New utilities and helpers</li>
+                            <li>Improved grid system</li>
+                            <li>Custom CSS properties</li>
+                            <li>New accordion component</li>
+                            <li>Updated form controls</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">29. How do you create a responsive table in Bootstrap?</div>
+                    <div class="answer">
+                        Use <code>.table-responsive</code>:
+                        <pre><code>&lt;div class="table-responsive">
+    &lt;table class="table">
+        &lt;!-- table content -->
+    &lt;/table>
+&lt;/div></code></pre>
+                        Can be made breakpoint-specific: <code>.table-responsive-md</code>
+                    </div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question">30. How do you vertically center content in Bootstrap?</div>
+                    <div class="answer">
+                        Multiple methods:
+                        <ul>
+                            <li>Flex utilities: <code>.d-flex align-items-center</code></li>
+                            <li>Grid alignment: <code>.align-self-center</code></li>
+                            <li>Margin utilities: <code>.my-auto</code></li>
+                        </ul>
+                        Example:
+                        <pre><code>&lt;div class="d-flex align-items-center" style="height: 200px;">
+    &lt;div>Vertically centered&lt;/div>
+&lt;/div></code></pre>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
